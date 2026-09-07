@@ -8,8 +8,8 @@
  * - IAM roles with least-privilege permissions
  * - CloudWatch alarms for SLO monitoring
  *
- * Pattern: event-driven deployment pipeline processing 1,000+ deployments/week
- * with durable execution, retry logic, and fault-tolerant state management.
+ * Pattern: event-driven deployment pipeline processing a high volume of
+ * deployments, with durable execution, retry logic, and fault-tolerant state management.
  */
 
 import * as cdk from 'aws-cdk-lib';
