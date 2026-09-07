@@ -11,7 +11,7 @@ Production patterns for durable workflow orchestration — TypeScript CDK infras
 
 Built around the principle: **distributed systems fail. Design for failure from day one.**
 
-These patterns run in production on a CI/CD and migration platform serving **500,000+ end customers** and processing **millions of dashboard assets** in a large-scale BI migration. At this scale, a single unhandled failure in an orchestration workflow cascades into customer-facing incidents.
+These patterns run in production on a large-scale CI/CD and data platform. At this scale, a single unhandled failure in an orchestration workflow cascades into customer-facing incidents.
 
 ---
 
@@ -31,7 +31,7 @@ These patterns run in production on a CI/CD and migration platform serving **500
 |---|---|
 | **Problem** | Distributed workflows fail in unpredictable ways: transient errors, downstream outages, partial failures spanning long-running operations (20-60+ min). Ad-hoc retry logic is inconsistent; missing circuit breakers cause cascading failures; Lambda chains lose state on timeout for operations exceeding 15 minutes. |
 | **Solution** | Durable workflow execution via Step Functions (survives Lambda restarts, exactly-once semantics, built-in retry + DLQ), combined with battle-tested resilience primitives for service calls. |
-| **Impact** | Production platform: **19 CDK stacks, 7-stage Step Functions pipeline, 12 Lambda handlers** processing **1,000+ weekly deployments** with zero state loss. ~30 state transitions per deployment, $0.75/day Step Functions cost. **99.8% platform availability**. Transient failures auto-recovered; downstream outages circuit-break instead of cascade. **Zero recurrence in 12+ months** after retry policy fix that eliminated a 16-service cascade. |
+| **Impact** | Production platform running a multi-stack Step Functions pipeline across many Lambda handlers with zero state loss and strong platform availability. Transient failures auto-recovered; downstream outages circuit-break instead of cascade. A retry-policy fix eliminated a multi-service cascading failure, with no recurrence since. |
 
 ---
 
