@@ -2,7 +2,7 @@
 Deployment slot coordinator — limit concurrent deployments.
 
 Problem: in high-volume deployment platforms, multiple deployments running
-simultaneously cause conflicts: SPICE quota exhaustion, API rate limiting,
+simultaneously cause conflicts: cache quota exhaustion, API rate limiting,
 asset bundle conflicts, DynamoDB write contention.
 
 The slot coordinator is a distributed semaphore: only N deployments can
@@ -13,7 +13,7 @@ proceed, they just don't pile up simultaneously.
 Production context: this pattern is critical in any platform where:
 - The downstream service has per-minute API rate limits
 - Concurrent writes cause data races on shared resources
-- Resource consumption is bursty (SPICE refresh = 20-60 min per deployment)
+- Resource consumption is bursty (cache refresh = 20-60 min per deployment)
 
 Design:
   - N slots available (configurable per workflow type)

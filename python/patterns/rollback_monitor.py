@@ -11,7 +11,7 @@ This pattern separates rollback into two phases:
   2. Monitor: poll until rollback completes, times out, or fails (async)
 
 Design mirrors the Step Functions Wait+Choice polling loop pattern used in
-production for SPICE refresh operations that exceed Lambda's 15-minute limit.
+production for long-running data refresh operations that exceed Lambda's 15-minute limit.
 
 Usage:
     trigger = RollbackTrigger()
