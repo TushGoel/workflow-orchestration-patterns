@@ -1,7 +1,6 @@
 # workflow-orchestration-patterns
 
 ![CI](https://github.com/TushGoel/workflow-orchestration-patterns/actions/workflows/ci.yml/badge.svg)
-![Scale](https://img.shields.io/badge/scale-500K%2B%20customers-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-CDK-blue)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Tests](https://img.shields.io/badge/tests-32%20passing-brightgreen)
