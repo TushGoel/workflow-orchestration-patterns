@@ -10,7 +10,7 @@ Production patterns for durable workflow orchestration — TypeScript CDK infras
 
 Built around the principle: **distributed systems fail. Design for failure from day one.**
 
-These patterns run in production on a large-scale CI/CD and data platform. At this scale, a single unhandled failure in an orchestration workflow cascades into customer-facing incidents.
+These patterns target CI/CD and data platforms, where a single unhandled failure in an orchestration workflow cascades into customer-facing incidents.
 
 ---
 
@@ -167,7 +167,6 @@ cd cdk && npm install && npx tsc --noEmit
 
 | Repo | What It Is |
 |------|-----------|
-| **[agentic-ops](https://github.com/TushGoel/agentic-ops)** | Full system design — Step Functions orchestration in production context |
 | **[production-mcp-server](https://github.com/TushGoel/production-mcp-server)** | MCP governance layer (Python) |
 | **[agent-eval-framework](https://github.com/TushGoel/agent-eval-framework)** | Agent quality measurement (Python) |
 | **[iam-policy-scanner](https://github.com/TushGoel/iam-policy-scanner)** | IAM compliance scanning (Go) |
