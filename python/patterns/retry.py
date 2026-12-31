@@ -1,7 +1,7 @@
 """
 Retry with exponential backoff and jitter.
 
-Production pattern: transient failures are normal in distributed systems.
+Transient failures are normal in distributed systems.
 Never retry with fixed intervals — always use exponential backoff with jitter
 to prevent thundering herd when many services recover simultaneously.
 """

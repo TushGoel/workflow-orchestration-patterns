@@ -1,17 +1,16 @@
 """
 Rollback with polling monitor — automated rollback with completion tracking.
 
-Pattern from production CI/CD: when a deployment fails, rollback is triggered
-but rollback itself is a long-running async operation (10-30 minutes for large
-datasets). A naive implementation fires rollback and returns — but the caller
+When a deployment fails, rollback is triggered, but rollback itself can be a
+long-running async operation. A naive implementation fires rollback and returns — but the caller
 has no way to know when rollback completed, or if it failed.
 
 This pattern separates rollback into two phases:
   1. Trigger: initiate the rollback operation (fast, synchronous)
   2. Monitor: poll until rollback completes, times out, or fails (async)
 
-Design mirrors the Step Functions Wait+Choice polling loop pattern used in
-production for long-running data refresh operations that exceed Lambda's 15-minute limit.
+Design mirrors the Step Functions Wait+Choice polling loop pattern used for
+operations that exceed Lambda's 15-minute limit.
 
 Usage:
     trigger = RollbackTrigger()
@@ -84,7 +83,7 @@ class RollbackResult:
 
 class RollbackTrigger:
     """
-    Initiates a rollback operation. In production, this calls the
+    Initiates a rollback operation. In a deployed system, this would call the
     rollback Lambda / Step Functions execution.
     """
 
@@ -121,7 +120,7 @@ class RollbackMonitor:
       - RollbackStatus.FAILED if rollback itself failed
 
     This mirrors the Step Functions Wait+Choice polling loop: instead of
-    a blocking thread, in production this runs as a periodic Lambda triggered
+    a blocking thread, a deployed version would run as a periodic Lambda triggered
     by EventBridge, checking status in DynamoDB.
     """
 

@@ -1,7 +1,7 @@
 """
 Circuit breaker pattern for resilient service calls.
 
-Production pattern: when a downstream service is failing, retrying immediately
+When a downstream service is failing, retrying immediately
 makes it worse. The circuit breaker opens after threshold failures, fast-fails
 requests during the open state, and probes recovery with a half-open state.
 

@@ -160,7 +160,7 @@ class Bulkhead:
     """
     Bulkhead pattern — isolate concurrent load per workflow type.
 
-    In production, a surge in one workflow type (e.g. batch jobs) should not
+    A surge in one workflow type (e.g. batch jobs) should not
     exhaust the thread/connection pool for other workflows (e.g. real-time alerts).
     Bulkheads partition capacity so one type can't starve another.
 

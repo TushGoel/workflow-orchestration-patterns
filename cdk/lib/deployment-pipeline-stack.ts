@@ -1,15 +1,15 @@
 /**
  * DeploymentPipelineStack
  *
- * CDK stack for a production deployment pipeline with:
+ * CDK stack for a deployment pipeline with:
  * - SQS ingestion queue with dead-letter queue
  * - Step Functions state machine for durable workflow execution
  * - Lambda functions for each pipeline stage
  * - IAM roles with least-privilege permissions
  * - CloudWatch alarms for SLO monitoring
  *
- * Pattern: event-driven deployment pipeline processing a high volume of
- * deployments, with durable execution, retry logic, and fault-tolerant state management.
+ * Pattern: deployment pipeline with durable execution, per-stage retries,
+ * and a health-check branch to rollback. Stage Lambdas are inline placeholders.
  */
 
 import * as cdk from 'aws-cdk-lib';
@@ -60,7 +60,7 @@ export class DeploymentPipelineStack extends cdk.Stack {
         queue: dlq,
         maxReceiveCount: 3,                     // retry 3× before DLQ
       },
-      // Deduplication window: prevents duplicate workflows from alert storms
+      // Standard (non-FIFO) queue: no deduplication
       contentBasedDeduplication: false,
     });
 
@@ -93,7 +93,7 @@ export class DeploymentPipelineStack extends cdk.Stack {
 
     const validateFn = new lambda.Function(this, 'ValidateDeployment', {
       ...commonLambdaProps,
-      handler: 'validate.handler',
+      handler: 'index.handler',
       code: lambda.Code.fromInline(`
 def handler(event, context):
     # Validate deployment config, permissions, and pre-conditions
@@ -107,7 +107,7 @@ def handler(event, context):
 
     const deployFn = new lambda.Function(this, 'ExecuteDeployment', {
       ...commonLambdaProps,
-      handler: 'deploy.handler',
+      handler: 'index.handler',
       code: lambda.Code.fromInline(`
 def handler(event, context):
     deployment_id = event['deploymentId']
@@ -119,7 +119,7 @@ def handler(event, context):
 
     const verifyFn = new lambda.Function(this, 'VerifyDeployment', {
       ...commonLambdaProps,
-      handler: 'verify.handler',
+      handler: 'index.handler',
       code: lambda.Code.fromInline(`
 def handler(event, context):
     deployment_id = event['deploymentId']
@@ -131,7 +131,7 @@ def handler(event, context):
 
     const rollbackFn = new lambda.Function(this, 'RollbackDeployment', {
       ...commonLambdaProps,
-      handler: 'rollback.handler',
+      handler: 'index.handler',
       code: lambda.Code.fromInline(`
 def handler(event, context):
     deployment_id = event['deploymentId']
@@ -219,7 +219,7 @@ def handler(event, context):
       treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
     });
 
-    // Alert if Step Functions failure rate > 5% (SLO breach)
+    // Alert if >= 5 failed executions per 5 min for 3 consecutive periods
     new cloudwatch.Alarm(this, 'WorkflowFailureAlarm', {
       alarmDescription: 'Deployment workflow failure rate exceeds SLO',
       metric: this.stateMachine.metricFailed({

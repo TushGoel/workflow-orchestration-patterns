@@ -10,10 +10,10 @@ hold a slot at any moment. Others wait in a queue. Unlike the bulkhead
 (which fails-fast), the slot coordinator queues — deployments eventually
 proceed, they just don't pile up simultaneously.
 
-Production context: this pattern is critical in any platform where:
+This pattern helps in any platform where:
 - The downstream service has per-minute API rate limits
 - Concurrent writes cause data races on shared resources
-- Resource consumption is bursty (cache refresh = 20-60 min per deployment)
+- Resource consumption is bursty (long-running operations per deployment)
 
 Design:
   - N slots available (configurable per workflow type)
@@ -77,7 +77,7 @@ class SlotCoordinator:
     Deployment slot coordinator — distributed semaphore for concurrency control.
 
     Thread-safe for use across concurrent deployment triggers.
-    In production: replace the in-memory semaphore with a DynamoDB
+    For multi-process use: replace the in-memory semaphore with a DynamoDB
     conditional-write item for cross-Lambda coordination.
     """
 
