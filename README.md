@@ -193,11 +193,11 @@ A success in CLOSED resets the failure count. In OPEN, calls raise `CircuitBreak
 pip install pytest
 pytest python/tests/ -v
 
-# TypeScript typecheck (no CDK deploy needed)
-cd cdk && npm install && npx tsc --noEmit
+# TypeScript typecheck and CloudFormation synth (no AWS credentials needed)
+cd cdk && npm install && npx tsc --noEmit && npx cdk synth --quiet
 ```
 
-There are no TypeScript unit tests yet; `npm test` (jest) has nothing to run.
+The CDK app is compiled with TypeScript 7 (`tsc`) and run as plain JavaScript, so it needs no `ts-node`. CI runs the typecheck and the synth on Node 24.
 
 ---
 
